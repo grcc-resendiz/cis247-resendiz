@@ -1,0 +1,24 @@
+# Two containers: "app" is where you code and run Node.js; "db" runs PostgreSQL.
+# The database isn't used until Week 5, but it's here from day one so your Codespace never needs a rebuild.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/javascript-node:26
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    network_mode: service:db
+    environment:
+      DATABASE_URL: postgres://store:store@localhost:5432/grandriver
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    volumes:
+      - pgdata:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: store
+      POSTGRES_PASSWORD: store
+      POSTGRES_DB: grandriver
+
+volumes:
+  pgdata:
